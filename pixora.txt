@@ -1,0 +1,21 @@
+Auth => 
+    Registration => 
+                 1. Username 
+                 2. Email
+                 3. Password
+    Login => 
+          1. Email
+          2. Password
+    Logout => 
+          1. Logout (Token Blacklisting)
+
+
+Post => 
+      1. Create  
+      2. Can see the feed
+      3. like post (Collection Type)
+      4. Save Post 
+
+User => 
+      1. Followers
+      2. Following
