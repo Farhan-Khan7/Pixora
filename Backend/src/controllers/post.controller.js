@@ -8,8 +8,7 @@ const imagekit = new imageKit({
 
 
 async function createPost(req , res){
-    console.log(req.body,req.file)
-
+    
     const file = await imagekit.files.upload({
         file : await toFile(Buffer.from(req.file.buffer) , "file"),
         fileName : "Test"
