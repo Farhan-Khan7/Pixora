@@ -1,4 +1,4 @@
-const crypto = require("crypto");
+const bcrypt = require("bcryptjs");
 const userModel = require("../models/user.model");
 const jwt = require("jsonwebtoken");
 
@@ -19,7 +19,7 @@ async function registerUser(req, res) {
         });
     }
 
-    const hash = crypto.createHash("sha256").update(password).digest("hex");
+    const hash = await bcrypt.hash(password , 10)
 
     const user = await userModel.create({
         username,
@@ -66,8 +66,8 @@ async function loginUser(req, res) {
         });
     }
 
-    const hash = crypto.createHash("sha256").update(password).digest("hex");
-    const isCorrectPassword = user.password === hash;
+    
+    const isCorrectPassword = await bcrypt.compare(password , user.password)
 
     if (!isCorrectPassword) {
         return res.status(401).json({
@@ -97,8 +97,6 @@ async function loginUser(req, res) {
         }
     })
 }
-
-
 
 module.exports = {
     registerUser,
